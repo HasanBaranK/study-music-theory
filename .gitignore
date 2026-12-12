@@ -1,0 +1,5 @@
+src/
+.key
+*.pdf
+*.PDF
+node_modules/
