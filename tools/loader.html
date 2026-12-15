@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c1a17">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Private</title>
 <style>
   #lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1c1a17;color:#efe9df;font:16px/1.4 system-ui,sans-serif;padding:24px}
@@ -24,6 +27,7 @@
 </div>
 <script>
 (async function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   const lock = document.getElementById("lock"), form = lock.querySelector("form"), msg = document.getElementById("msg"), wait = lock.querySelector(".wait");
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), LS = "study-key-v1";
   const ask = t => { wait.style.display = "none"; lock.classList.add("ask"); msg.textContent = t || ""; };
